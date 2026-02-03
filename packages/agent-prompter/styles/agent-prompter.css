@@ -1,0 +1,142 @@
+/**
+ * AgentPrompter - visionOS Liquid Glass Styles
+ *
+ * Glassmorphism AI text overlay for immersive experiences.
+ */
+
+.agent-prompter {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20; /* Below HUD controls (z-index: 35) */
+  pointer-events: none;
+  animation: prompter-fade-in 0.3s ease;
+}
+
+.agent-prompter.prompter--bottom {
+  bottom: 6rem;
+}
+
+.agent-prompter.prompter--top {
+  top: 6rem;
+}
+
+.agent-prompter.prompter--center {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes prompter-fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.prompter-glass {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  padding: 1rem 1.5rem;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Subtle top light edge (visionOS style) */
+.prompter-glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  right: 1rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  border-radius: 1px;
+}
+
+.prompter-content {
+  position: relative;
+}
+
+.prompter-text {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  margin: 0;
+}
+
+/* Streaming cursor */
+.prompter-cursor {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.6);
+  animation: cursor-blink 1s ease infinite;
+  margin-left: 2px;
+}
+
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Thinking indicator */
+.prompter-thinking {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0;
+}
+
+.thinking-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: thinking-bounce 1.4s ease-in-out infinite;
+}
+
+.thinking-dot:nth-child(1) { animation-delay: 0s; }
+.thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+.thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes thinking-bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+/* Error state */
+.prompter-error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #f87171;
+}
+
+.prompter-error-icon {
+  font-size: 1rem;
+}
+
+.prompter-error-text {
+  font-size: 0.875rem;
+}

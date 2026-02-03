@@ -1,0 +1,38 @@
+{
+    "name": "@webrtc-player/data-providers",
+    "version": "0.1.0",
+    "description": "Provider-based data orchestration for WebRTC region primitives",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "dev": "vite build --watch",
+        "build": "tsc && vite build",
+        "lint": "eslint ."
+    },
+    "peerDependencies": {
+        "@webrtc-player/region-primitives": "^0.1.0",
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+    },
+    "devDependencies": {
+        "@types/react": "^19.2.5",
+        "typescript": "~5.9.3",
+        "vite": "^7.2.4",
+        "vite-plugin-dts": "^4.5.0"
+    },
+    "keywords": [
+        "webrtc",
+        "data-provider",
+        "websocket",
+        "orchestrator",
+        "regions"
+    ],
+    "license": "MIT",
+    "dependencies": {
+        "mqtt": "^5.15.0"
+    }
+}

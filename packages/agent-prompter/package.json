@@ -1,0 +1,35 @@
+{
+  "name": "@webrtc-player/agent-prompter",
+  "version": "0.1.0",
+  "description": "visionOS Liquid Glass AI text overlay component for React",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./styles/agent-prompter.css": "./styles/agent-prompter.css"
+  },
+  "files": [
+    "dist",
+    "styles"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch"
+  },
+  "dependencies": {
+    "@webrtc-player/lens-control": "file:../lens-control"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "~5.6.2"
+  },
+  "peerDependencies": {
+    "react": ">=18.3.1 || ^19.0.0"
+  },
+  "author": "visionOS Team",
+  "license": "MIT"
+}
