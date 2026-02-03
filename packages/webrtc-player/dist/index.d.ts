@@ -1,3 +1,0 @@
-export { WebRTCPlayer } from './components/WebRTCPlayer';
-export { useWebRTC } from './hooks/useWebRTC';
-export type { UseWebRTCProps, UseWebRTCReturn, WebRTCPlayerProps, ObjectFitMode } from './types';
